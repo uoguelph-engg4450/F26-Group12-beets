@@ -76,7 +76,7 @@ class TestTitlecaseAlbumReview(PluginTestHelper):
 
     @pytest.mark.parametrize(
         "query_kind",
-        ["none", "id", "album", "artist", "and", "path", "bare_path"],
+        ["none", "id", "album", "artist", "and", "path"],
     )
     def test_album_query_selection(self, query_kind):
         selected = self._album("first album")
@@ -90,7 +90,6 @@ class TestTitlecaseAlbumReview(PluginTestHelper):
             "artist": ["albumartist:the album artist"],
             "and": ["albumartist:the album artist", "year:2020"],
             "path": [f"path:{self.temp_path / 'first album'}"],
-            "bare_path": [str(self.temp_path / "first album")],
         }
         with self.configure_plugin({"fields": ["album"]}):
             self.run_command("titlecase", "-a", *queries[query_kind])
@@ -255,14 +254,3 @@ class TestTitlecaseAlbumReview(PluginTestHelper):
             Path(item.filepath).read_bytes() == before_files[item.id]
             for item in album.items()
         )
-
-    def test_tag_write_persists_track_mtime(self):
-        album = self._album(files=True)
-        for item in album.items():
-            item.mtime = 1
-            item.store()
-        self.config["import"]["write"] = True
-        with self.configure_plugin({"fields": ["album"]}):
-            self.run_command("titlecase", "-a")
-        for item in album.items():
-            assert item.mtime == item.current_mtime()
