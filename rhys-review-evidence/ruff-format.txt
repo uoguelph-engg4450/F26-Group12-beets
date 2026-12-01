@@ -1,0 +1,19 @@
+Revision: d47b03f4e5975da288e1db6264e9fe174153e214
+Tool: Ruff 0.16.0 (uv.lock version)
+Command: /Users/rhysgrover/Documents/Codex/2026-11-30/i-ha/work/review-venv/bin/python -m ruff format --check --diff --no-cache beetsplug/titlecase.py test/plugins/test_titlecase.py test/plugins/test_titlecase_preview.py test/plugins/test_titlecase_album_review.py
+Exit code: 1
+
+--- test/plugins/test_titlecase_album_review.py
++++ test/plugins/test_titlecase_album_review.py
+@@ -75,8 +75,7 @@
+         assert self.lib.get_item(singleton.id).album == "singleton album"
+ 
+     @pytest.mark.parametrize(
+-        "query_kind",
+-        ["none", "id", "album", "artist", "and", "path"],
++        "query_kind", ["none", "id", "album", "artist", "and", "path"]
+     )
+     def test_album_query_selection(self, query_kind):
+         selected = self._album("first album")
+
+1 file would be reformatted, 3 files already formatted

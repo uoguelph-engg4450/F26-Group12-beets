@@ -1,0 +1,3 @@
+Command: git diff --check main...HEAD
+Exit code: 0
+

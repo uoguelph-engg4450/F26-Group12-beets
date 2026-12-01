@@ -1,0 +1,97 @@
+Revision: d47b03f4e5975da288e1db6264e9fe174153e214
+Working directory: /Users/rhysgrover/Documents/Codex/2026-11-30/i-ha/work/beets-review
+Command: /Users/rhysgrover/Documents/Codex/2026-11-30/i-ha/work/review-venv/bin/python -m pytest test/plugins/test_titlecase.py test/plugins/test_titlecase_preview.py test/plugins/test_titlecase_album_review.py --cov=beetsplug.titlecase --cov-branch --cov-context=test --cov-report=term-missing --cov-report=json:/Users/rhysgrover/Documents/Codex/2026-11-30/i-ha/outputs/rhys-review-evidence/coverage.json --cov-report=html:/Users/rhysgrover/Documents/Codex/2026-11-30/i-ha/outputs/rhys-review-evidence/coverage-html -v
+Exit code: 0
+
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/rhysgrover/Documents/Codex/2026-11-30/i-ha/work/review-venv/bin/python
+cachedir: /tmp/pytest_cache
+rootdir: /Users/rhysgrover/Documents/Codex/2026-11-30/i-ha/work/beets-review
+configfile: setup.cfg
+plugins: cov-7.1.0, platformdirs-4.14.9, Faker-40.63.0, factoryboy-2.8.1
+collecting ... collected 71 items
+
+test/plugins/test_titlecase.py::TestTitlecasePlugin::test_all_caps PASSED [ 1/71]
+test/plugins/test_titlecase.py::TestTitlecasePlugin::test_all_lowercase PASSED [ 2/71]
+test/plugins/test_titlecase.py::TestTitlecasePlugin::test_auto PASSED   [ 3/71]
+test/plugins/test_titlecase.py::TestTitlecasePlugin::test_basic_titlecase PASSED [ 4/71]
+test/plugins/test_titlecase.py::TestTitlecasePlugin::test_cli_no_write PASSED [ 5/71]
+test/plugins/test_titlecase.py::TestTitlecasePlugin::test_cli_write PASSED [ 6/71]
+test/plugins/test_titlecase.py::TestTitlecasePlugin::test_imported PASSED [ 7/71]
+test/plugins/test_titlecase.py::TestTitlecasePlugin::test_preserve PASSED [ 8/71]
+test/plugins/test_titlecase.py::TestTitlecasePlugin::test_received_info_handler PASSED [ 9/71]
+test/plugins/test_titlecase.py::TestTitlecasePlugin::test_separators PASSED [10/71]
+test/plugins/test_titlecase.py::TestTitlecasePlugin::test_small_first_last PASSED [11/71]
+test/plugins/test_titlecase.py::TestTitlecasePlugin::test_titlecase_fields PASSED [12/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_executes_and_shows_original_and_proposed['-p'] PASSED [13/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_executes_and_shows_original_and_proposed['--preview'] PASSED [14/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_uses_existing_rules[{}-'title'-'in a silent way'-'In a Silent Way'] PASSED [15/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_uses_existing_rules[{}-'title'-'Aaron-carl'-'Aaron-Carl'] PASSED [16/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_uses_existing_rules[{}-'title'-'(original mix)'-'(Original Mix)'] PASSED [17/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_uses_existing_rules[{'preserve': ['easyFun']}-'title'-'easyfun song'-'easyFun Song'] PASSED [18/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_uses_existing_rules[{'preserve': ['THE PSYCHIC ED RUSH']}-'title'-'the psychic ed rush mix'-'THE PSYCHIC ED RUSH Mix'] PASSED [19/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_uses_existing_rules[{'replace': [('_', ' ')]}-'title'-'a_new_day'-'A New Day'] PASSED [20/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_uses_existing_rules[{'separators': ['/']}-'title'-'it / the test'-'It / The Test'] PASSED [21/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_uses_existing_rules[{'force_lowercase': True}-'title'-'KhAmElEoN'-'Khameleon'] PASSED [22/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_uses_existing_rules[{'small_first_last': False}-'title'-'In a Silent Way'-'in a Silent Way'] PASSED [23/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_uses_existing_rules[{}-'artist'-'amyl and the sniffers'-'Amyl and The Sniffers'] PASSED [24/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_uses_existing_rules[{'the_artist': False}-'artist'-'amyl and the sniffers'-'Amyl and the Sniffers'] PASSED [25/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_uses_existing_rules[{}-'title'-'été in the city'-'Été in the City'] PASSED [26/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_respects_configured_fields PASSED [27/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_filters_optional_queries[('title:first',)] PASSED [28/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_filters_optional_queries[('artist:chosen', 'year:2003')] PASSED [29/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_preserves_database_file PASSED [30/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_never_calls_persistence_methods PASSED [31/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_preserves_music_file_bytes_and_tags PASSED [32/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_preserves_live_item PASSED [33/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_handles_multiple_tracks PASSED [34/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_handles_no_matches[False] PASSED [35/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_handles_no_matches[True] PASSED [36/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_handles_unchanged_values[{}-'In a Silent Way'] PASSED [37/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_handles_unchanged_values[{'all_caps': True}-'ALL CAPS TITLE'] PASSED [38/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_handles_unchanged_values[{'all_lowercase': True}-'all lowercase title'] PASSED [39/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_handles_multiple_changed_fields PASSED [40/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_handles_list_fields PASSED [41/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_handles_empty_and_non_string_fields[[]-{'title': 'new day'}] PASSED [42/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_handles_empty_and_non_string_fields[['title', 'artist', 'artists']-{'title': '', 'artist': '', 'artists': []}] PASSED [43/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_handles_empty_and_non_string_fields[['year', 'missing_field']-{'year': 2003}] PASSED [44/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_handles_empty_and_non_string_fields[['title']-{'title': '123 — !!!'}] PASSED [45/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_ignores_missing_music_file PASSED [46/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_reports_invalid_query_without_writing PASSED [47/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_normal_command_still_saves_and_respects_tag_write_config[False] PASSED [48/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_normal_command_still_saves_and_respects_tag_write_config[True] PASSED [49/71]
+test/plugins/test_titlecase_preview.py::TestTitlecasePreview::test_preview_then_normal_command PASSED [50/71]
+test/plugins/test_titlecase_album_review.py::TestTitlecaseAlbumReview::test_album_and_all_tracks_inherit_configured_metadata['-a'] PASSED [51/71]
+test/plugins/test_titlecase_album_review.py::TestTitlecaseAlbumReview::test_album_and_all_tracks_inherit_configured_metadata['--album'] PASSED [52/71]
+test/plugins/test_titlecase_album_review.py::TestTitlecaseAlbumReview::test_album_query_selection['none'] PASSED [53/71]
+test/plugins/test_titlecase_album_review.py::TestTitlecaseAlbumReview::test_album_query_selection['id'] PASSED [54/71]
+test/plugins/test_titlecase_album_review.py::TestTitlecaseAlbumReview::test_album_query_selection['album'] PASSED [55/71]
+test/plugins/test_titlecase_album_review.py::TestTitlecaseAlbumReview::test_album_query_selection['artist'] PASSED [56/71]
+test/plugins/test_titlecase_album_review.py::TestTitlecaseAlbumReview::test_album_query_selection['and'] PASSED [57/71]
+test/plugins/test_titlecase_album_review.py::TestTitlecaseAlbumReview::test_album_query_selection['path'] PASSED [58/71]
+test/plugins/test_titlecase_album_review.py::TestTitlecaseAlbumReview::test_only_configured_album_fields_change PASSED [59/71]
+test/plugins/test_titlecase_album_review.py::TestTitlecaseAlbumReview::test_empty_missing_numeric_and_unchanged_fields[[]-{}] PASSED [60/71]
+test/plugins/test_titlecase_album_review.py::TestTitlecaseAlbumReview::test_empty_missing_numeric_and_unchanged_fields[['album', 'albumartist', 'albumartists']-{'album': '', 'albumartist': '', 'albumartists': []}] PASSED [61/71]
+test/plugins/test_titlecase_album_review.py::TestTitlecaseAlbumReview::test_empty_missing_numeric_and_unchanged_fields[['year', 'missing_field']-{}] PASSED [62/71]
+test/plugins/test_titlecase_album_review.py::TestTitlecaseAlbumReview::test_empty_missing_numeric_and_unchanged_fields[['album']-{'album': 'First Album'}] PASSED [63/71]
+test/plugins/test_titlecase_album_review.py::TestTitlecaseAlbumReview::test_configured_rules_and_flexible_album_field_propagate PASSED [64/71]
+test/plugins/test_titlecase_album_review.py::TestTitlecaseAlbumReview::test_no_matching_albums[False] PASSED [65/71]
+test/plugins/test_titlecase_album_review.py::TestTitlecaseAlbumReview::test_no_matching_albums[True] PASSED [66/71]
+test/plugins/test_titlecase_album_review.py::TestTitlecaseAlbumReview::test_invalid_query_leaves_album_and_tracks_unchanged PASSED [67/71]
+test/plugins/test_titlecase_album_review.py::TestTitlecaseAlbumReview::test_real_tags_respect_write_setting_and_paths_do_not_move[False] PASSED [68/71]
+test/plugins/test_titlecase_album_review.py::TestTitlecaseAlbumReview::test_real_tags_respect_write_setting_and_paths_do_not_move[True] PASSED [69/71]
+test/plugins/test_titlecase_album_review.py::TestTitlecaseAlbumReview::test_missing_file_reports_error_and_continues PASSED [70/71]
+test/plugins/test_titlecase_album_review.py::TestTitlecaseAlbumReview::test_album_preview_does_not_store_write_or_mutate_files PASSED [71/71]
+
+- generated xml file: /Users/rhysgrover/Documents/Codex/2026-11-30/i-ha/work/beets-review/.reports/pytest.xml -
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.14-final-0 _______________
+
+Name                     Stmts   Miss Branch BrPart    Cover   Missing
+----------------------------------------------------------------------
+beetsplug/titlecase.py     173      0     70      0  100.00%
+----------------------------------------------------------------------
+TOTAL                      173      0     70      0  100.00%
+Coverage HTML written to dir /Users/rhysgrover/Documents/Codex/2026-11-30/i-ha/outputs/rhys-review-evidence/coverage-html
+Coverage JSON written to file /Users/rhysgrover/Documents/Codex/2026-11-30/i-ha/outputs/rhys-review-evidence/coverage.json
+============================== 71 passed in 2.11s ==============================

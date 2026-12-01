@@ -1,0 +1,31 @@
+RHYS GROVER — ASSIGNMENT 4 REVIEW FINDINGS
+Review date: November 30, 2026 (America/Toronto)
+Method: Review and executed checks for Rhys; no PR review or human sign-off is claimed.
+Reviewed revision: d47b03f4e5975da288e1db6264e9fe174153e214
+Branch: a4/xuanjia-album-mode
+Comparison baseline: main @ 80e5b0cfeee35a882645f6e38b1c5e920e18fb81
+The source repository was clean before/after review. All executions used a separate workspace copy.
+
+R-01 | Code review | Documentation | Low | OPEN
+Location: docs/plugins/titlecase.rst, Running Manually, lines 205–229.
+The manual documents track mode and -p/--preview but never explains -a/--album or combined album preview. Users consulting the shipped plugin manual cannot discover how to apply or preview album changes. CLI help does register the album option, so this is a documentation omission, not a missing implementation.
+Suggested correction: add examples for beet titlecase -a [QUERY] and beet titlecase -a -p [QUERY]; describe album-field propagation, ignored track-only fields, configured tag writing, and no file moves. Keep the track-specific no-match output description clearly scoped to track mode.
+Evidence: review-diff.txt and source lines above. RST lint passes; syntax lint does not detect missing user instructions.
+Fix commit: none; source left unchanged.
+
+S-01 | Static analysis | Formatting | Low | OPEN
+Location: test/plugins/test_titlecase_album_review.py, lines 77–80.
+Ruff 0.16.0 (the uv.lock version) reports that the parametrization decorator must be reformatted. Ruff lint passes; Ruff format --check exits 1. This is one formatting finding, not a runtime defect.
+Suggested correction: run python -m ruff format test/plugins/test_titlecase_album_review.py in the project environment, then rerun the format check. The exact suggested diff is in ruff-format.txt.
+Fix commit: none; source left unchanged.
+
+OTHER EVIDENCE AND LIMITS
+- 71 existing/preview/album cases passed, zero failures/errors/skips.
+- Coverage of beetsplug/titlecase.py: 173 statements, 70 branches, zero missed statements and zero partial branches; 100.00%. This is module coverage, not whole-repository coverage or proof of MC/DC.
+- No new behavioural defect was confirmed by this review.
+- Aryan's notes identify one missing MC/DC vector (a non-empty list with a non-string first element). This is a test gap, not a defect. His branch's final combined run is pending; the independent combined measurement here can be shared with him.
+- Rami's report records two baseline limitations (implicit Windows path queries and stale persisted mtime after tag writes). They were not independently reproduced in this review and are excluded from new-feature defect totals. Excluded exploratory cases are not represented by the 71-pass result.
+- Frank reports 10 passing scenarios, zero new defects; his defect CSV currently contains only its header. Manual tag writing was disabled. Automated cases here do exercise real tag writes enabled/disabled on MP3 fixtures.
+- Matthew's early red-phase failures represent missing implementation, not 35 distinct defects. A historical harness connection error is also not a new feature defect.
+- Counts for this review: 1 documentation issue + 1 formatting finding = 2 distinct non-behavioural quality findings; 0 confirmed new behavioural defects. There is no overlap between R-01 and S-01.
+- The reviewed combined code has not been merged into main. Recheck final integration changes and rerun the relevant checks on the final submitted revision.

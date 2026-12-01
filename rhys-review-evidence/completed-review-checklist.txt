@@ -1,0 +1,52 @@
+COMPLETED CODE REVIEW CHECKLIST — POT-130 / POT-131
+Revision d47b03f4e5975da288e1db6264e9fe174153e214; baseline main @ 80e5b0c.
+PASS means the reviewed code and named executed test support the item, within their tested scope.
+
+01 PASS — Both preview flags are registered after the subcommand.
+   beetsplug/titlecase.py:77–84; test_preview_executes_and_shows_original_and_proposed [-p/--preview].
+02 PASS — Preview displays original/proposed values and configured fields.
+   _show_proposed_changes at :226–238; test_preview_respects_configured_fields and test_preview_handles_multiple_changed_fields.
+03 PASS — Track preview avoids persistent writes.
+   commands :169–178 and model.copy(); test_preview_preserves_database_file, test_preview_never_calls_persistence_methods, test_preview_preserves_music_file_bytes_and_tags.
+04 PASS — Preview preserves live list fields.
+   Model.copy() duplicates value containers; titlecase_fields assigns a new cased list; test_preview_preserves_live_item and test_preview_handles_list_fields.
+05 PASS — Album flags route to album records and preserve singletons.
+   :85, :170–172, :199; test_album_and_all_tracks_inherit_configured_metadata [-a/--album].
+06 PASS — Changed album metadata propagates to its tracks.
+   :205–206 and Album.store(inherit=True) in beets/library/models.py:610 onward; album inheritance test asserts track metadata and unchanged track fields.
+07 PASS — Combined album preview avoids database and file writes.
+   :201–203; test_album_preview_does_not_store_write_or_mutate_files checks output, models, file bytes and persistence-method calls.
+08 PASS — Optional queries select intended records.
+   lib.items(args)/lib.albums(args); test_preview_filters_optional_queries and test_album_query_selection [none/id/album/artist/and/path]. Bare Windows paths are a separately reported baseline limitation.
+09 PASS — No-match, empty and unchanged values are handled.
+   :184–185, :210–211, :237–238; corresponding no-match and empty/unchanged test cases pass.
+10 PASS — Invalid queries do not write metadata.
+   Real query parsing precedes mutation; test_preview_reports_invalid_query_without_writing and test_invalid_query_leaves_album_and_tracks_unchanged pass. These helper tests bypass the outer CLI error wrapper; Frank's M-07 reports the displayed error/exit.
+11 PASS — Missing, numeric and track-only album fields are skipped safely.
+   :245–250; test_only_configured_album_fields_change and test_empty_missing_numeric_and_unchanged_fields pass.
+12 PASS — Existing capitalization options are reused.
+   Shared titlecase_fields/titlecase pipeline; test_preview_uses_existing_rules and test_configured_rules_and_flexible_album_field_propagate pass.
+13 PASS — Normal track mode still persists changes and respects tag-writing settings.
+   :179–183; test_normal_command_still_saves_and_respects_tag_write_config [False/True].
+14 PASS — Album tag writing respects settings, keeps paths, and continues after a missing file.
+   :207–209; test_real_tags_respect_write_setting_and_paths_do_not_move [False/True] and test_missing_file_reports_error_and_continues pass.
+15 PASS — New album path does not request moves.
+   Explicit try_write() instead of try_sync()/move(); real tag/path test checks unchanged paths.
+16 PASS — Shared preview logic avoids duplication and scope stays in the titlecase plugin.
+   _preview_item and _preview_album use _show_proposed_changes; production diff changes only beetsplug/titlecase.py.
+17 PASS — Tests assert behaviour, persisted state and real file tags/bytes.
+   Existing 12 + preview 38 + album 21 = 71 passing cases; see pytest.txt and pytest.xml.
+18 ISSUE R-01 — Shipped documentation omits -a/--album and combined album preview.
+   docs/plugins/titlecase.rst:205–229; missing instructions despite valid RST syntax.
+19 PASS — Ruff lint passes on the plugin and all three relevant test files.
+   Ruff 0.16.0 with pyproject.toml; ruff-check.txt.
+20 ISSUE S-01 — Ruff formatting fails for the album-test parametrization.
+   test/plugins/test_titlecase_album_review.py:77–80; ruff-format.txt.
+21 PASS — RST syntax and whitespace checks pass.
+   sphinx-lint on docs/plugins/titlecase.rst; git diff --check main...HEAD.
+22 LIMIT — 100% statement/branch coverage does not establish MC/DC.
+   173 statements / 70 branches in this combined revision; Aryan identifies a missing non-string-list MC/DC vector.
+23 PENDING — Fix and retest R-01 and S-01.
+   No source fixes or fix commits were made during this review.
+24 PENDING — Verify the final merged submission revision.
+   Branch review is complete for d47b03f; main still lacks the Assignment 4 changes.
