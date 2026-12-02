@@ -1,0 +1,32 @@
+@startuml titlecase-cfg
+title Control flow of TitlecasePlugin.titlecase()
+start
+if (separators configured?) then (yes)
+  if (separator found in text?) then (yes)
+    :titlecase each part recursively;
+    :return cased parts + remainder;
+    stop
+  endif
+endif
+if (all_lowercase AND text.islower()?) then (yes)
+  :return text unchanged;
+  stop
+endif
+if (all_caps AND text.isupper()?) then (yes)
+  :return text unchanged;
+  stop
+endif
+:lowercase text if force_lowercase;
+while (more replace pairs?) is (yes)
+  :apply replacement;
+endwhile (no)
+:call titlecase library;
+if (the_artist AND "artist" in field?) then (yes)
+  :replace "the" with "The";
+endif
+while (more preserved phrases?) is (yes)
+  :apply phrase regexp;
+endwhile (no)
+:return titlecased;
+stop
+@enduml
