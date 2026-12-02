@@ -1,0 +1,11 @@
+﻿Test ID,Scenario,Result,Defects Found
+M-01,Track preview (-p),PASS,0
+M-02,Album mode (-a),PASS,0
+M-03,Combined album preview (-a -p),PASS,0
+M-04,Normal titlecase,PASS,0
+M-05,Preview with specific query,PASS,0
+M-06,No matching tracks,PASS,0
+M-07,Invalid query,PASS,0
+M-08,Already-correct capitalization,PASS,0
+M-09,Album mode with query,PASS,0
+M-10,Combined album preview with query,PASS,0

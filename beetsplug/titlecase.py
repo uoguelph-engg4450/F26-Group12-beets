@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 
     from beets.autotag import Info
     from beets.importer import ImportSession, ImportTask
-    from beets.library import Item, Library
+    from beets.library import Album, Item, Library
 
 __author__ = "henryoberholtzer@gmail.com"
 __version__ = "1.0"
@@ -74,6 +74,14 @@ class TitlecasePlugin(BeetsPlugin):
             "titlecase",
             help="Apply titlecasing to metadata specified in config.",
         )
+        self._command.parser.add_option(
+            "-p",
+            "--preview",
+            action="store_true",
+            default=False,
+            help="show proposed changes without saving metadata or writing tags",
+        )
+        self._command.parser.add_album_option()
 
         if self.config["auto"].get(bool):
             if self.config["after_choice"].get(bool):
@@ -158,18 +166,78 @@ class TitlecasePlugin(BeetsPlugin):
 
     def commands(self) -> list[ui.Subcommand]:
         def func(lib: Library, opts: optparse.Values, args: list[str]) -> None:
-            write = ui.should_write()
+            write = not opts.preview and ui.should_write()
+            if opts.album:
+                self._run_albums(lib, args, opts.preview, write)
+                return
+            matched = False
             for item in lib.items(args):
+                matched = True
+                if opts.preview:
+                    self._preview_item(item)
+                    continue
                 self._log.info(f"titlecasing {item.title}:")
                 self.titlecase_fields(item)
                 item.store()
                 if write:
                     item.try_write()
+            if opts.preview and not matched:
+                ui.print_("No matching tracks.")
 
         self._command.func = func
         return [self._command]
 
-    def titlecase_fields(self, item: Item | Info) -> None:
+    def _run_albums(
+        self, lib: Library, args: list[str], preview: bool, write: bool
+    ) -> None:
+        """Titlecase (or preview) album records matching the query.
+
+        Changed album fields are inherited by the album's tracks through
+        ``Album.store(inherit=True)``. Files are never moved.
+        """
+        matched = False
+        for album in lib.albums(args):
+            matched = True
+            if preview:
+                self._preview_album(album)
+                continue
+            self._log.info(f"titlecasing album {album.album}:")
+            self.titlecase_fields(album)
+            album.store(inherit=True)
+            if write:
+                for item in album.items():
+                    item.try_write()
+        if not matched:
+            ui.print_("No matching albums.")
+
+    def _preview_item(self, item: Item) -> None:
+        """Display titlecase changes using a copy without storing or writing."""
+        ui.print_(f"Preview: {item.artist} - {item.title} (id: {item.id})")
+        self._show_proposed_changes(item)
+
+    def _preview_album(self, album: Album) -> None:
+        """Display album titlecase changes without storing or writing."""
+        ui.print_(
+            f"Preview album: {album.albumartist} - {album.album}"
+            f" (id: {album.id})"
+        )
+        self._show_proposed_changes(album)
+
+    def _show_proposed_changes(self, model: Item | Album) -> None:
+        """Print each configured field that titlecasing would change."""
+        proposed = model.copy()
+        self.titlecase_fields(proposed)
+        changed = False
+        for field in sorted(self.fields_to_process):
+            original = getattr(model, field, "")
+            cased = getattr(proposed, field, "")
+            if original != cased:
+                ui.print_(f"  {field}: {original!r} -> {cased!r}")
+                changed = True
+        if not changed:
+            ui.print_("  No changes.")
+
+    def titlecase_fields(self, item: Item | Album | Info) -> None:
         """Applies titlecase to fields, except
         those excluded by the default exclusions and the
         set exclude lists.
